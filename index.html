@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+[CONFIRMAR] Site modelo da Veyroni. A Linha d'Água Incorporadora é uma empresa FICTÍCIA.
+- Todas as imagens são geradas por IA e provisórias (Gemini), na pasta img/. Num site real, trocar pelos renders e fotos oficiais da obra.
+- Publicar o index.html junto com a pasta img/.
+- O recorte da torre (camada "frente") é feito a partir do render; com render novo, refazer o recorte.
+- Empreendimentos, praias, números, metragens, prazos e percentuais da obra são inventados.
+- WhatsApp, CNPJ e registro de incorporação são placeholders (objeto CONFIG no fim do arquivo).
+-->
+<title>Linha d'Água Incorporadora | Apartamentos de frente pro mar no litoral norte de SC</title>
+<meta name="description" content="Incorporadora de alto padrão no litoral norte de Santa Catarina. Conheça o lançamento Arrebentação, acompanhe a obra do Mirante Leste e veja as plantas.">
+<meta name="theme-color" content="#14202B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-intro');
+</script>
+<style>
+:root{
+  --abismo:#14202B;
+  --petroleo:#1E2D3A;
+  --petroleo-2:#3A4E5E;
+  --linho:#ECE8E1;
+  --linho-2:#DAD3C8;
+  --cartao:#F7F4EF;
+  --teca:#8A5A36;
+  --teca-clara:#D9B98A;
+  --ouro:#E9B872;
+  --rosa:#E3A58C;
+  --tinta:#1B2127;
+  --tinta-suave:#5A5E61;
+  --branco:#FFFFFF;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --largura:1280px;
+  --topo:72px;
+  --serifa:"Instrument Serif",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;font-variation-settings:"wdth" 100;font-size:18px;line-height:1.6;color:var(--tinta);background:var(--linho);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+html.js-intro,.js-intro body{background-color:var(--abismo)}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:4px}
+.larga{font-weight:650;font-variation-settings:"wdth" 120;letter-spacing:-.02em;line-height:1}
+.serifa{font-family:var(--serifa);font-weight:400;letter-spacing:-.01em;line-height:1.02}
+.num{font-variant-numeric:tabular-nums}
+.envolve{max-width:var(--largura);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.pular{position:absolute;left:-999px;top:8px;background:var(--branco);padding:8px 14px;z-index:99}
+.pular:focus{left:8px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:inherit;font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease}
+.btn:active{transform:scale(.97)}
+.btn-ouro{background:var(--ouro);color:var(--abismo)}
+.btn-vazado{background:transparent;color:var(--branco);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.btn-escuro{background:var(--abismo);color:var(--branco)}
+@media (hover:hover) and (pointer:fine){
+  .btn-ouro:hover{background:#F2CB91}
+  .btn-vazado:hover{background:rgba(255,255,255,.1)}
+  .btn-escuro:hover{background:var(--petroleo)}
+}
+
+/* cabeçalho */
+.cabecalho{position:fixed;inset:0 0 auto 0;height:var(--topo);z-index:50;color:var(--branco);transition:background-color 300ms ease}
+.cabecalho.solido{background:var(--abismo)}
+.cabecalho .envolve{max-width:none;height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.menu{display:flex;gap:8px;list-style:none;font-size:15px}
+.menu a{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);transition:background-color 200ms ease,color 200ms ease}
+.menu li:first-child a{background:var(--linho);color:var(--abismo);box-shadow:none}
+@media (hover:hover) and (pointer:fine){.menu a:hover{background:rgba(255,255,255,.12)}.menu li:first-child a:hover{background:var(--branco)}}
+.marca{justify-self:center;display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;font-variation-settings:"wdth" 120;font-size:19px;letter-spacing:-.01em}
+.marca svg{width:34px;height:14px;color:var(--ouro)}
+.lado{justify-self:end;display:flex;align-items:center;gap:20px;font-size:15px}
+.lado a.tel{text-decoration:none;opacity:.85}
+.cabecalho .btn{min-height:40px;padding:0 18px;font-size:15px}
+@media (max-width:1100px){.menu{display:none}.cabecalho .envolve{grid-template-columns:auto 1fr}.marca{justify-self:start}.lado a.tel{display:none}}
+@media (max-width:520px){.cabecalho .btn{display:none}}
+.js-intro .cabecalho{animation:menu-desce 800ms var(--ease-out) 1100ms both}
+@keyframes menu-desce{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+.js-intro .marca path{stroke-dasharray:1;stroke-dashoffset:1;animation:traca 1400ms var(--ease-in-out) 1300ms forwards}
+@keyframes traca{to{stroke-dashoffset:0}}
+
+/* ===== abertura ===== */
+.intro{position:relative;height:100vh;height:100svh;background:var(--abismo)}
+.js-intro .intro{height:1000vh}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;contain:layout paint;color:var(--branco)}
+.quadro,.frente{position:absolute;left:0;top:0;will-change:transform}
+.quadro img{position:absolute;inset:0;width:100%;height:100%}
+.quadro .base{filter:grayscale(1) contrast(1.15) brightness(.42)}
+.tinta{position:absolute;inset:0;background:var(--abismo);opacity:.55}
+.grade{position:absolute;inset:0;opacity:.3;background-image:linear-gradient(rgba(233,184,114,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(233,184,114,.22) 1px,transparent 1px);background-size:48px 48px}
+.revela{position:absolute;inset:0;overflow:hidden;will-change:transform}
+.revela img{will-change:transform}
+.frente{opacity:0;pointer-events:none}
+.frente img{position:absolute;left:10.756%;top:5.729%;width:25.145%;height:51.823%}
+.linha-agua{position:absolute;left:0;right:0;top:0;height:0;will-change:transform,opacity}
+.linha-agua .traco{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--ouro);box-shadow:0 0 18px 2px rgba(233,184,114,.6)}
+.linha-agua .brilho{position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(rgba(233,184,114,.28),rgba(233,184,114,0))}
+.linha-agua .onda{position:absolute;left:0;top:-12px;width:200%;height:12px;color:var(--ouro);animation:onda 5s linear infinite}
+@keyframes onda{to{transform:translateX(-50%)}}
+.cota{position:absolute;top:-17px;background:var(--ouro);color:var(--abismo);font-size:14px;font-weight:650;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.regua{position:absolute;left:37.4%;top:6.8%;height:71.2%;width:40px;pointer-events:none;will-change:opacity}
+.regua i{position:absolute;left:0;width:12px;height:2px;margin-top:-1px;background:var(--ouro);opacity:.2;transform-origin:left;transition:opacity 300ms ease,transform 400ms var(--ease-out)}
+.regua i.on{opacity:1;transform:scaleX(1.8)}
+.regua i[data-n]::after{content:attr(data-n);position:absolute;left:22px;top:-8px;font-size:12px;font-weight:650;color:var(--ouro);transform-origin:left}
+.regua i.on[data-n]::after{transform:scaleX(.556)}
+.sol{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(55% 45% at 74% 60%,rgba(227,165,140,.34),rgba(227,165,140,0) 70%);will-change:opacity}
+.veu-topo{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,32,43,.82) 0%,rgba(20,32,43,.5) 34%,rgba(20,32,43,0) 56%),linear-gradient(0deg,rgba(20,32,43,.85) 0%,rgba(20,32,43,0) 38%);will-change:opacity}
+.abre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;will-change:transform,opacity}
+.abre .titulo{font-size:clamp(40px,7vw,96px);max-width:12em}
+.abre .titulo .w{display:inline-block}
+.abre p{margin-top:18px;font-size:clamp(17px,1.6vw,20px);opacity:.75}
+.js-intro .abre .w{opacity:0;filter:blur(14px);transform:translateY(.28em);animation:sai-do-desfoque 1100ms var(--ease-out) forwards;animation-delay:calc(250ms + var(--i) * 140ms)}
+@keyframes sai-do-desfoque{to{opacity:1;filter:blur(0);transform:none}}
+.dica{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;opacity:0;transition:opacity 300ms ease}
+.js-intro .dica{animation:aparece 700ms var(--ease-out) 1500ms forwards}
+.dica i{width:2px;height:44px;background:var(--ouro);transform-origin:top;animation:desce 1600ms var(--ease-in-out) infinite}
+.dica.some{opacity:0!important;animation:none}
+@keyframes aparece{to{opacity:.85}}
+@keyframes desce{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.medidor{position:absolute;right:clamp(20px,6vw,90px);top:50%;margin-top:-90px;width:min(330px,calc(100% - 40px));background:rgba(20,32,43,.8);border:1px solid rgba(233,184,114,.25);border-radius:18px;padding:22px 24px;opacity:0;will-change:transform,opacity}
+.medidor .andar{display:flex;align-items:baseline;gap:10px}
+.medidor .andar b{font-size:72px;font-weight:650;font-variation-settings:"wdth" 118;color:var(--ouro)}
+.medidor .andar>span{font-size:17px;opacity:.8}
+.medidor p{margin-top:10px;font-size:17px;min-height:3.2em}
+.medidor .trilho{margin-top:14px;height:4px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
+.medidor .trilho i{display:block;height:100%;background:var(--ouro);transform-origin:left;transform:scaleX(0);transition:transform 400ms var(--ease-out)}
+.odo{display:inline-flex;align-items:flex-start;height:1em;overflow:hidden;line-height:1}
+.odo .col{display:flex;flex-direction:column;transition:transform 420ms var(--ease-out)}
+.odo .col span{height:1em;display:block}
+
+/* topo final: nome gigante atrás da torre */
+.gigante{position:absolute;left:2.4vw;top:max(15vh,calc(var(--topo) + 96px));font-size:10vw;font-weight:750;font-variation-settings:"wdth" 62;letter-spacing:-.005em;line-height:.9;color:var(--linho);white-space:nowrap;opacity:0;will-change:transform,opacity;pointer-events:none}
+.gigante.contorno{color:transparent;-webkit-text-stroke:1.4px var(--linho);text-stroke:1.4px var(--linho)}
+.gigante .m{display:none}
+.italico{position:absolute;left:33vw;top:47vh;font-family:var(--serifa);font-style:italic;font-size:8.4vw;line-height:1;color:var(--linho);white-space:nowrap;pointer-events:none}
+.italico .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .14em;margin-bottom:-.14em}
+.italico .w>span{display:inline-block;transform:translateY(110%);will-change:transform}
+.final-el{opacity:0;will-change:transform,opacity}
+.meta{position:absolute;top:calc(var(--topo) + 26px);font-size:14px;line-height:1.45;color:rgba(255,255,255,.78)}
+.meta.esq{left:clamp(20px,2.6vw,48px)}
+.meta.meio{left:52vw}
+.lista-dir{position:absolute;top:calc(var(--topo) + 26px);right:clamp(20px,2.6vw,48px);list-style:none;font-size:15px;text-align:right;line-height:1.7;color:rgba(255,255,255,.9)}
+.ficha-hero{position:absolute;left:44vw;bottom:8vh;width:min(380px,30vw);padding:20px 22px;border-radius:18px;background:rgba(20,32,43,.62);border:1px solid rgba(236,232,225,.28);font-size:15px;line-height:1.75}
+.ficha-hero b{font-weight:650}
+.texto-dir{position:absolute;right:clamp(20px,2.6vw,48px);bottom:9vh;width:min(470px,34vw);font-size:16px;color:rgba(255,255,255,.88)}
+.texto-dir .acoes{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.pontos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pontos line{stroke:rgba(236,232,225,.75);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1}
+.ponto{position:absolute;left:0;top:0;width:0;height:0;opacity:0;will-change:transform,opacity}
+.ponto i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--linho);box-shadow:0 0 0 4px rgba(236,232,225,.25)}
+.ponto i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(236,232,225,.7);animation:pulsa 2.4s var(--ease-out) infinite}
+@keyframes pulsa{from{transform:scale(.6);opacity:1}to{transform:scale(2.2);opacity:0}}
+.ponto span{position:absolute;left:16px;top:-14px;white-space:nowrap;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:rgba(20,32,43,.72);border:1px solid rgba(236,232,225,.3)}
+.ponto.esq span{left:auto;right:16px}
+@media (max-width:760px){
+  .gigante{left:5vw;right:auto;top:calc(var(--topo) + 10px);font-size:16.5vw;line-height:.88;white-space:normal}
+  .gigante.contorno{-webkit-text-stroke-width:1.1px}
+  .gigante .d{display:none}.gigante .m{display:block}
+  .italico{left:5vw;top:auto;bottom:150px;font-size:12.5vw}
+  .meta,.lista-dir,.texto-dir p{display:none}
+  .ficha-hero{left:20px;right:20px;width:auto;bottom:28px;padding:12px 16px;font-size:14px;line-height:1.6}
+  .ficha-hero .x{display:none}
+  .texto-dir{left:20px;right:20px;width:auto;bottom:20px}
+  .texto-dir .acoes{margin-top:0;flex-wrap:nowrap}
+  .texto-dir .acoes .btn{flex:1;padding:0 12px;font-size:16px}
+  .medidor{top:auto;bottom:22px;margin-top:0;left:20px;right:20px;width:auto;padding:16px 18px}
+  .medidor .andar b{font-size:56px}
+  .medidor p{min-height:0}
+  .regua{display:none}
+  .ponto span{font-size:12px}
+}
+
+/* momento 3: o topo com as informações */
+.veu-lado{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(270deg,rgba(20,32,43,.95) 0%,rgba(20,32,43,.8) 44%,rgba(20,32,43,0) 76%);will-change:opacity}
+.hero-info{position:absolute;right:clamp(20px,6vw,90px);top:50%;transform:translateY(-50%);width:min(540px,calc(100% - 40px))}
+.hero-info>*{opacity:0;will-change:transform,opacity}
+.selo{display:inline-block;font-size:15px;font-weight:600;color:var(--abismo);background:var(--teca-clara);padding:5px 12px;border-radius:999px}
+.hero-info h2{margin-top:16px;font-size:clamp(38px,4.6vw,66px)}
+.hero-info p{margin-top:16px;font-size:19px;opacity:.86}
+.hero-info .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.fatos{display:flex;gap:28px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);list-style:none}
+.fatos b{display:block;font-size:24px;font-weight:650;font-variation-settings:"wdth" 112}
+.fatos span{font-size:15px;opacity:.72}
+@media (max-width:760px){
+  .veu-lado{background:linear-gradient(0deg,rgba(20,32,43,.96) 0%,rgba(20,32,43,.85) 44%,rgba(20,32,43,0) 72%)}
+  .hero-info{top:auto;bottom:24px;transform:none;left:20px;right:20px;width:auto}
+  .hero-info h2{font-size:clamp(32px,9vw,42px);margin-top:12px}
+  .hero-info p{font-size:17px;margin-top:10px}
+  .hero-info .acoes{margin-top:18px}
+  .hero-info .acoes .btn{flex:1}
+  .fatos{gap:18px;margin-top:18px;padding-top:14px}
+  .fatos b{font-size:20px}
+}
+@media (max-width:760px) and (max-height:700px){.fatos{display:none}}
+
+/* ===== seções ===== */
+section{scroll-margin-top:var(--topo)}
+.secao{padding:clamp(88px,11vw,150px) 0;background:var(--linho)}
+.escura{background:var(--abismo);color:var(--branco)}
+.secao.escura{background:var(--abismo)}
+.cabeca{max-width:820px}
+.cabeca h2{font-size:clamp(46px,6.4vw,92px)}
+.cabeca p{margin-top:20px;font-size:19px;color:var(--tinta-suave);max-width:36em}
+.escura .cabeca p{color:rgba(255,255,255,.72)}
+.sobre-titulo{font-size:15px;color:var(--teca);font-weight:600;margin-bottom:18px}
+.escura .sobre-titulo{color:var(--ouro)}
+.mascara .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.mascara .w>span{display:inline-block;transform:translateY(108%);transition:transform 1000ms var(--ease-out);transition-delay:calc(var(--i) * 55ms)}
+.mascara.visivel .w>span{transform:none}
+.rv-foto{clip-path:inset(0 0 99% 0);transition:clip-path 1100ms var(--ease-in-out)}
+.rv-foto img{transform:scale(1.14);transition:transform 1500ms var(--ease-out)}
+.rv-foto.visivel{clip-path:inset(0 0 0 0)}
+.rv-foto.visivel img{transform:none}
+
+/* números do lançamento */
+.numeros-lanc{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;border-top:1px solid var(--linha-2,#C9C1B4)}
+.numeros-lanc li{padding:34px 24px 0 0;border-right:1px solid #CFC7BA;margin-right:24px}
+.numeros-lanc li:last-child{border-right:0}
+.numeros-lanc b{display:block;font-size:clamp(40px,4.6vw,66px)}
+.numeros-lanc span{display:block;margin-top:10px;color:var(--tinta-suave);font-size:16px}
+.faixa-numeros{padding:clamp(56px,7vw,88px) 0 clamp(72px,9vw,110px)}
+.faixa-numeros .intro-txt{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
+.faixa-numeros h2{font-size:clamp(40px,5vw,72px)}
+.faixa-numeros .intro-txt p{color:var(--tinta-suave);font-size:18px;max-width:30em}
+@media (max-width:900px){.numeros-lanc{grid-template-columns:1fr 1fr;gap:0 0}.numeros-lanc li:nth-child(2){border-right:0}.faixa-numeros .intro-txt{grid-template-columns:1fr}}
+
+/* vitrine fixa com textos rolando */
+.vitrine-grade{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,80px);margin-top:56px}
+.vitrine{position:sticky;top:calc(var(--topo) + 4vh);height:min(78vh,720px);border-radius:24px;overflow:hidden;background:var(--linho-2)}
+.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 900ms ease,transform 1400ms var(--ease-out)}
+.vitrine img.ativa{opacity:1;transform:none}
+.vitrine .rotulo{position:absolute;left:20px;bottom:20px;background:rgba(247,244,239,.92);color:var(--tinta);font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px}
+.blocos{display:flex;flex-direction:column}
+.bloco{min-height:70vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;opacity:.28;transition:opacity 600ms ease}
+.bloco.ativo{opacity:1}
+.bloco h3{font-size:clamp(38px,4.2vw,60px)}
+.bloco p{margin-top:18px;color:var(--tinta-suave);font-size:19px;max-width:28em}
+.bloco ul{list-style:none;margin-top:22px;display:grid;gap:10px}
+.bloco li{display:flex;gap:12px}
+.bloco li::before{content:"";width:18px;height:1.5px;background:var(--teca);margin-top:13px;flex:none}
+@media (max-width:900px){
+  .vitrine-grade{grid-template-columns:1fr;gap:0}
+  .vitrine{top:calc(var(--topo) + 10px);height:44vh;z-index:2}
+  .bloco{min-height:64vh;opacity:.35}
+}
+
+/* empreendimentos */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,32px);margin-top:60px}
+.card{display:flex;flex-direction:column;background:var(--cartao);border-radius:24px;overflow:hidden;will-change:transform}
+.card .foto{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--linho-2)}
+.card .foto img{width:100%;height:100%;object-fit:cover}
+.card .fase{position:absolute;left:16px;top:16px;font-size:14px;font-weight:600;padding:6px 13px;border-radius:999px;background:var(--cartao);color:var(--abismo)}
+.card .fase.lancamento{background:var(--ouro)}
+.card .fase.em-obra{background:var(--teca-clara)}
+.card .corpo{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:40px}
+.card .onde{color:var(--tinta-suave);margin-top:6px}
+.card dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:20px 0 24px;padding-top:18px;border-top:1px solid var(--linho-2)}
+.card dt{font-size:14px;color:var(--tinta-suave)}
+.card dd{font-weight:600;font-size:17px}
+.card .progresso{margin:-8px 0 22px}
+.card .progresso div{height:6px;border-radius:6px;background:var(--linho-2);overflow:hidden}
+.card .progresso i{display:block;height:100%;background:var(--teca);transform-origin:left;transform:scaleX(0);transition:transform 1400ms var(--ease-out) 300ms}
+.card.visivel .progresso i{transform:scaleX(.62)}
+.card .progresso span{display:block;font-size:14px;color:var(--tinta-suave);margin-top:6px}
+.card .btn{margin-top:auto;align-self:flex-start}
+@media (max-width:960px){.cards{grid-template-columns:1fr;max-width:520px}}
+
+/* obra */
+.obra{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.obra .foto{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:1200/896}
+.obra .foto img{width:100%;height:100%;object-fit:cover}
+.obra-linha{position:absolute;left:0;right:0;top:0;height:100%;transform:translateY(100%);transition:transform 2000ms var(--ease-in-out) 700ms;pointer-events:none}
+.obra .foto.visivel .obra-linha{transform:translateY(49%)}
+.obra-linha::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--ouro);box-shadow:0 0 16px 2px rgba(233,184,114,.6)}
+.obra-linha::after{content:"";position:absolute;left:0;right:0;top:0;height:90px;background:linear-gradient(rgba(233,184,114,.3),rgba(233,184,114,0))}
+.obra-linha span{position:absolute;top:-16px;left:16px;background:var(--ouro);color:var(--abismo);font-size:14px;font-weight:650;padding:5px 12px;border-radius:999px}
+.grande{display:flex;align-items:baseline;gap:12px;margin:26px 0 6px}
+.grande b{font-size:clamp(72px,9vw,124px);line-height:.9;font-weight:650;font-variation-settings:"wdth" 118;color:var(--ouro)}
+.grande span{font-size:19px;opacity:.8}
+.etapas{list-style:none;margin-top:28px;display:grid;gap:18px}
+.etapas li{display:grid;grid-template-columns:1fr auto;gap:8px 16px}
+.etapas .barra{grid-column:1/-1;height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
+.etapas .barra i{display:block;height:100%;border-radius:8px;background:var(--ouro);transform-origin:left;transform:scaleX(0);transition:transform 1300ms var(--ease-out);transition-delay:calc(var(--i) * 110ms)}
+.etapas li.feita .barra i{background:var(--rosa)}
+.etapas.visivel .barra i{transform:scaleX(var(--p))}
+.etapas b{font-weight:600}
+.atualizado{margin-top:26px;font-size:16px;opacity:.7}
+@media (max-width:900px){.obra{grid-template-columns:1fr}}
+
+/* plantas */
+.plantas{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;margin-top:48px}
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin-top:32px}
+.aba{font:inherit;font-weight:600;font-size:16px;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--cartao);color:var(--tinta);cursor:pointer;transition:background-color 200ms ease,color 200ms ease,transform 160ms var(--ease-out)}
+.aba:active{transform:scale(.97)}
+.aba[aria-selected="true"]{background:var(--abismo);color:var(--branco)}
+.mesa{position:relative;aspect-ratio:4/3;perspective:1400px;display:flex;align-items:center;justify-content:center}
+.planta-3d{position:relative;width:92%;aspect-ratio:4/3;transform-style:preserve-3d;transition:transform 1200ms var(--ease-in-out)}
+.planta-3d.em-pe{transform:rotateX(54deg) rotateZ(-30deg) scale(.86)}
+.camada{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform 1200ms var(--ease-in-out),opacity 600ms ease}
+.camada.parede{opacity:0}
+.planta-3d.em-pe .camada.parede{opacity:1}
+.planta-3d.em-pe .camada{transform:translateZ(var(--z))}
+.piso rect{fill:var(--cartao);stroke:none}
+.piso rect.ext{fill:var(--teca-clara);opacity:.55}
+.traco-planta rect{fill:none;stroke:var(--abismo);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 900ms var(--ease-in-out);transition-delay:calc(var(--i) * 90ms)}
+.traco-planta rect.contorno{stroke-width:6}
+.desenhada .traco-planta rect{stroke-dashoffset:0}
+.sem-transicao .traco-planta rect{transition:none}
+.parede rect{fill:none;stroke:var(--petroleo-2);stroke-width:3;opacity:.35}
+.parede rect.contorno{stroke-width:6}
+.rotulos text{font-family:Archivo,system-ui,sans-serif;font-size:14px;font-weight:650;fill:var(--tinta);text-anchor:middle;opacity:0;transition:opacity 400ms ease;transition-delay:calc(500ms + var(--i) * 70ms)}
+.desenhada .rotulos text{opacity:1}
+.sem-transicao .rotulos text{transition:none}
+.mar-aviso{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:15px;color:var(--teca);font-weight:600}
+.mar-aviso svg{width:40px;height:12px}
+.ficha .area{display:flex;align-items:baseline;gap:10px}
+.ficha .area b{font-size:clamp(64px,8vw,104px);line-height:1;font-weight:650;font-variation-settings:"wdth" 118}
+.ficha .area span{font-size:22px;color:var(--tinta-suave)}
+.ficha ul{list-style:none;margin:22px 0 28px;display:grid;gap:10px}
+.ficha li{display:flex;gap:12px}
+.ficha li::before{content:"";width:18px;height:1.5px;background:var(--teca);margin-top:13px;flex:none}
+@media (max-width:900px){.plantas{grid-template-columns:1fr}}
+
+/* janela que cresce até a tela inteira */
+.janela-sec{position:relative;height:330vh;background:var(--linho)}
+.janela-palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.janela-titulo{position:absolute;left:0;right:0;top:calc(var(--topo) + 5vh);text-align:center;padding:0 20px;will-change:transform,opacity}
+.janela-titulo h2{font-size:clamp(40px,5.6vw,84px);max-width:14em;margin:0 auto}
+.janela{position:absolute;inset:0;overflow:hidden;border-radius:28px;transform-origin:50% 62%;will-change:transform}
+.janela.cheia{border-radius:0}
+.janela img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;will-change:transform}
+.janela-escuro{position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,32,43,.9) 0%,rgba(20,32,43,.45) 34%,rgba(20,32,43,0) 60%);opacity:0;will-change:opacity}
+.janela-texto{position:absolute;left:0;right:0;bottom:clamp(40px,7vh,80px);color:var(--branco);z-index:2;opacity:0;will-change:transform,opacity}
+.janela-texto h3{font-size:clamp(38px,4.6vw,68px);max-width:12em}
+.itens{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;max-width:820px}
+.itens li{padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-size:16px}
+
+/* acabamentos */
+.acab{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.acab .foto{border-radius:24px;overflow:hidden;aspect-ratio:1}
+.acab .foto img,.galeria .foto img,.duas .foto img{width:100%;height:100%;object-fit:cover}
+.materiais{list-style:none;margin-top:32px;border-top:1px solid #CFC7BA}
+.materiais li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid #CFC7BA}
+.materiais b{font-family:var(--serifa);font-weight:400;font-size:30px}
+.materiais span{color:var(--tinta-suave);text-align:right}
+@media (max-width:900px){.acab{grid-template-columns:1fr}}
+/* áreas comuns */
+.galeria{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(18px,2.4vw,32px);margin-top:52px;align-items:end}
+.galeria figure{margin:0}
+.galeria .foto{border-radius:24px;overflow:hidden;aspect-ratio:16/10}
+.galeria figure:nth-child(2) .foto{aspect-ratio:4/5}
+.galeria figcaption{margin-top:12px;color:var(--tinta-suave);font-size:16px}
+@media (max-width:900px){.galeria{grid-template-columns:1fr}.galeria figure:nth-child(2) .foto{aspect-ratio:16/10}}
+/* fotos da incorporadora */
+.duas{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(18px,2.4vw,32px);margin-top:52px}
+.duas .foto{border-radius:24px;overflow:hidden;aspect-ratio:16/10}
+.legenda{font-size:14px;color:var(--tinta-suave);margin-top:10px}
+@media (max-width:760px){.duas{grid-template-columns:1fr}}
+/* contato com foto ao fundo */
+.final-fundo{position:absolute;inset:0;z-index:0}
+.final-fundo img{width:100%;height:100%;object-fit:cover;opacity:.35}
+.final-fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,32,43,.55),rgba(20,32,43,.92))}
+.final .envolve{position:relative;z-index:1}
+.onda-final{z-index:1}
+/* obra: linha do tempo pela rolagem */
+.obra-sec{position:relative;height:auto}
+.js-intro .obra-sec{height:340vh}
+.obra-palco{padding:clamp(88px,11vw,150px) 0}
+.js-intro .obra-palco{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;padding:var(--topo) 0 0}
+.obra-grade{width:100%;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,4vw,64px);align-items:center}
+.obra-fotos{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:var(--petroleo)}
+.obra-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
+.obra-fotos img:first-child{opacity:1}
+.obra-data{position:absolute;left:16px;top:16px;background:var(--ouro);color:var(--abismo);font-size:14px;font-weight:650;padding:6px 13px;border-radius:999px}
+.obra-titulo{font-size:clamp(40px,4.6vw,68px)}
+.obra-txt{margin-top:16px;color:rgba(255,255,255,.72);font-size:18px;max-width:30em}
+.tempo-trilho{position:relative;height:2px;margin:30px 6px 0;background:rgba(255,255,255,.16);overflow:hidden}
+.tempo-trilho i{position:absolute;inset:0;background:var(--ouro);transform-origin:left;transform:scaleX(0);will-change:transform}
+.tempo{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:-7px}
+.tempo li{position:relative;padding-top:22px;font-size:15px;opacity:.45;transition:opacity 400ms ease}
+.tempo li.on{opacity:1}
+.tempo li i{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--petroleo-2);transition:background-color 300ms ease,transform 300ms var(--ease-out)}
+.tempo li.on i{background:var(--ouro);transform:scale(1.25)}
+.tempo b{display:block;font-weight:600}
+.tempo span{color:rgba(255,255,255,.65)}
+@media (max-width:900px){
+  .obra-grade{grid-template-columns:1fr;gap:18px}
+  .obra-txt{display:none}
+  .obra-titulo{font-size:34px}
+  .obra-sec .grande{margin:10px 0 0}
+  .obra-sec .grande b{font-size:60px}
+  .tempo li{font-size:13px}
+}
+
+/* sobre */
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;list-style:none}
+.numeros li{padding-top:24px;border-top:1.5px solid var(--tinta)}
+.numeros b{display:block;font-size:clamp(56px,7vw,96px);line-height:1;font-weight:650;font-variation-settings:"wdth" 118}
+.numeros span{display:block;margin-top:10px;color:var(--tinta-suave);font-size:18px}
+@media (max-width:760px){.numeros{grid-template-columns:1fr}}
+
+/* contato e rodapé */
+.final{position:relative;overflow:hidden;text-align:center;padding-bottom:40px}
+.final .cabeca{margin:0 auto}
+.final .cabeca p{margin-left:auto;margin-right:auto}
+.final .acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.onda-final{position:absolute;left:0;top:0;width:200%;height:16px;color:var(--ouro);opacity:.8;animation:onda 7s linear infinite}
+.rodape{background:var(--abismo);color:rgba(255,255,255,.7);font-size:15px;padding:0 0 calc(28px + env(safe-area-inset-bottom));overflow:hidden}
+.rodape .info{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;padding-top:56px;border-top:1px solid rgba(255,255,255,.12)}
+.rodape strong{color:var(--branco)}
+.marca-gigante{display:block;font-size:12.6vw;line-height:.82;color:var(--linho);text-align:center;white-space:nowrap;margin-top:56px;letter-spacing:-.035em}
+.marca-gigante .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.04em}
+.marca-gigante .w>span{display:inline-block;transform:translateY(100%);transition:transform 1200ms var(--ease-out);transition-delay:calc(var(--i) * 70ms)}
+.marca-gigante.visivel .w>span{transform:none}
+.barra-fixa{display:none}
+@media (max-width:760px){
+  .barra-fixa{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;transform:translateY(140%);transition:transform 400ms var(--ease-out)}
+  .barra-fixa.mostra{transform:none}
+  .barra-fixa .btn{flex:1;box-shadow:0 10px 30px rgba(20,32,43,.35)}
+  .rodape{padding-bottom:100px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .linha-agua .onda,.dica i,.onda-final,.ponto i::after{animation:none}
+  .rv-foto{clip-path:none}
+  .rv-foto img,.mascara .w>span,.marca-gigante .w>span{transform:none}
+  .planta-3d,.camada,.traco-planta rect,.etapas .barra i,.obra-linha,.vitrine img,.bloco{transition-duration:1ms!important;transition-delay:0ms!important}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#arrebentacao">Pular para o conteúdo</a>
+
+<header class="cabecalho" id="cabecalho">
+  <div class="envolve">
+    <ul class="menu">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#empreendimentos">Empreendimentos</a></li>
+      <li><a href="#obra">Obra</a></li>
+      <li><a href="#plantas">Plantas</a></li>
+    </ul>
+    <a class="marca" href="#inicio" aria-label="Linha d'Água Incorporadora, início">
+      <svg viewBox="0 0 34 14" aria-hidden="true"><path pathLength="1" d="M1 9c4 0 4-4 8-4s4 4 8 4 4-4 8-4 4 4 8 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      Linha d'Água
+    </a>
+    <div class="lado">
+      <a class="tel" href="#contato">Contato</a>
+      <a class="btn btn-ouro" data-wa href="#contato">Falar com um consultor</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="intro" id="inicio" aria-label="Arrebentação, lançamento da Linha d'Água">
+    <div class="palco" id="palco">
+      <div class="quadro" id="quadro">
+        <img class="base" id="foto-base" alt="" width="2000" height="1116">
+        <div class="tinta"></div>
+        <div class="grade"></div>
+        <div class="revela" id="revela">
+          <img id="foto-hero" src="img/hero.webp" alt="Render do edifício Arrebentação, torre residencial de frente para o mar ao entardecer" width="2000" height="1116" fetchpriority="high">
+        </div>
+        <div class="linha-agua" id="linha" aria-hidden="true">
+          <div class="brilho"></div>
+          <svg class="onda" viewBox="0 0 400 12" preserveAspectRatio="none"><path d="M0 8 Q 12.5 2 25 8 T 50 8 T 75 8 T 100 8 T 125 8 T 150 8 T 175 8 T 200 8 T 225 8 T 250 8 T 275 8 T 300 8 T 325 8 T 350 8 T 375 8 T 400 8" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+          <div class="traco"></div>
+          <span class="cota" id="cota">Nível do mar</span>
+        </div>
+        <div class="regua" id="regua" aria-hidden="true"></div>
+      </div>
+      <div class="sol" id="sol"></div>
+      <div class="veu-topo" id="veu"></div>
+
+      <h1 class="gigante" id="gigante" aria-label="Arrebentação, de frente pro mar">
+        <span class="d" aria-hidden="true">ARREBENTAÇÃO</span>
+        <span class="m" aria-hidden="true">ARREBEN-<br>TAÇÃO</span>
+      </h1>
+      <div class="frente" id="frente" aria-hidden="true"><img src="img/frente.webp" alt=""></div>
+      <div class="gigante contorno" id="gigante-contorno" aria-hidden="true">
+        <span class="d">ARREBENTAÇÃO</span>
+        <span class="m">ARREBEN-<br>TAÇÃO</span>
+      </div>
+      <p class="italico" id="italico" aria-hidden="true"><span class="w"><span>de</span></span> <span class="w"><span>frente</span></span> <span class="w"><span>pro</span></span> <span class="w"><span>mar.</span></span></p>
+
+
+      <div class="veu-lado" id="veu-lado"></div>
+      <div class="hero-info" id="hero-info">
+        <span class="selo">Lançamento</span>
+        <h2 class="larga">Arrebentação. 18 andares de frente pro mar.</h2>
+        <p>Apartamentos de 98 a 268 m² na Praia do Farol, litoral norte de SC. Da planta à entrega das chaves, com a obra acompanhada mês a mês.</p>
+        <div class="acoes">
+          <a class="btn btn-ouro" href="#plantas">Ver as plantas</a>
+          <a class="btn btn-vazado" data-wa href="#contato">Falar no WhatsApp</a>
+        </div>
+        <ul class="fatos">
+          <li><b>98 a 268 m²</b><span>2 suítes à cobertura</span></li>
+          <li><b>dez/2029</b><span>previsão de entrega</span></li>
+        </ul>
+      </div>
+
+      <div class="abre" id="abre">
+        <p class="titulo larga" aria-hidden="true"><span class="w" style="--i:0">Todo</span> <span class="w" style="--i:1">prédio</span> <span class="w" style="--i:2">começa</span> <span class="w" style="--i:3">numa</span> <span class="w" style="--i:4">linha.</span></p>
+        <p>A nossa é a linha do mar.</p>
+      </div>
+      <div class="dica" id="dica" aria-hidden="true">Role para ver<i></i></div>
+      <div class="medidor" id="medidor" aria-hidden="true">
+        <div class="andar"><b class="num odo" id="andar-n">00</b><span>de 18 andares</span></div>
+        <p id="andar-txt">Tudo começa no nível do mar.</p>
+        <div class="trilho"><i id="andar-barra"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa-numeros secao" aria-label="O Arrebentação em números">
+    <div class="envolve">
+      <div class="intro-txt">
+        <h2 class="serifa">Uma torre só, na frente do mar.</h2>
+        <p>Sem prédio na frente, sem rua entre você e a areia. São 4 apartamentos por andar e a cobertura com piscina de uso dos moradores.</p>
+      </div>
+      <ul class="numeros-lanc">
+        <li><b class="larga num" data-conta="18">18</b><span>andares</span></li>
+        <li><b class="larga num" data-conta="72">72</b><span>apartamentos</span></li>
+        <li><b class="larga">98–268</b><span>m² privativos</span></li>
+        <li><b class="larga">2029</b><span>entrega em dezembro</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao" id="plantas" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="envolve">
+      <div class="cabeca">
+        <p class="sobre-titulo">Plantas do Arrebentação</p>
+        <h2 class="serifa">Escolha a sua planta.</h2>
+        <p>Todas as unidades com varanda gourmet virada pro mar.</p>
+      </div>
+      <div class="abas" role="tablist" aria-label="Tipos de planta">
+        <button class="aba" role="tab" aria-selected="true" aria-controls="ficha" data-planta="0">2 suítes</button>
+        <button class="aba" role="tab" aria-selected="false" aria-controls="ficha" data-planta="1">3 suítes</button>
+        <button class="aba" role="tab" aria-selected="false" aria-controls="ficha" data-planta="2">Cobertura</button>
+      </div>
+      <div class="plantas">
+        <div class="mesa" id="mesa" aria-hidden="true">
+          <div class="planta-3d" id="planta3d"></div>
+          <div class="mar-aviso"><svg viewBox="0 0 40 12"><path d="M1 8c4 0 4-5 8-5s4 5 8 5 4-5 8-5 4 5 8 5 4-5 6-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Mar</div>
+        </div>
+        <div class="ficha" id="ficha" role="tabpanel" aria-live="polite">
+          <div class="area"><b class="num" id="area-n">98</b><span>m² privativos</span></div>
+          <ul id="area-lista"></ul>
+          <a class="btn btn-escuro" data-wa id="area-btn" href="#contato">Receber a tabela de preços</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="arrebentacao">
+    <div class="envolve">
+      <div class="vitrine-grade">
+        <div class="vitrine" id="vitrine" aria-hidden="true">
+          <img class="ativa" src="img/living.webp" alt="" width="1376" height="768" decoding="async">
+          <img src="img/suite.webp" alt="" width="1344" height="756" loading="lazy" decoding="async">
+          <img src="img/cozinha.webp" alt="" width="1152" height="864" loading="lazy" decoding="async">
+          <img src="img/banheiro.webp" alt="" width="1152" height="864" loading="lazy" decoding="async">
+          <img src="img/varanda-brises.webp" alt="" width="1152" height="864" loading="lazy" decoding="async">
+          <img src="img/praia-caminho.webp" alt="" width="1152" height="864" loading="lazy" decoding="async">
+          <span class="rotulo">Imagem ilustrativa</span>
+        </div>
+        <div class="blocos">
+          <article class="bloco ativo" data-vitrine="0">
+            <p class="sobre-titulo">Por dentro</p>
+            <h3 class="serifa">Varanda gourmet de ponta a ponta.</h3>
+            <p>A sala abre inteira pra varanda. Churrasqueira, bancada e mesa pra oito, com o mar na frente.</p>
+            <ul><li>Portas de vidro que recolhem</li><li>Piso de madeira contínuo</li><li>Pé-direito de 2,90 m</li></ul>
+          </article>
+          <article class="bloco" data-vitrine="1">
+            <p class="sobre-titulo">A suíte</p>
+            <h3 class="serifa">Acordar com o mar na janela.</h3>
+            <p>Na suíte master, o vidro vai do piso ao teto e a porta abre direto pra varanda.</p>
+            <ul><li>Closet com iluminação embutida</li><li>Cortinas embutidas no forro</li><li>Varanda privativa</li></ul>
+          </article>
+          <article class="bloco" data-vitrine="2">
+            <p class="sobre-titulo">A cozinha</p>
+            <h3 class="serifa">Cozinha aberta, ilha em pedra.</h3>
+            <p>A cozinha se integra ao living e à varanda, com ilha de quartzito e marcenaria em carvalho.</p>
+            <ul><li>Ilha de 3 metros</li><li>Torre quente com forno e micro-ondas</li><li>Adega embutida</li></ul>
+          </article>
+          <article class="bloco" data-vitrine="3">
+            <p class="sobre-titulo">O banho</p>
+            <h3 class="serifa">Banheira de pedra, olhando o mar.</h3>
+            <p>No banheiro da suíte master, a banheira fica junto da janela de canto.</p>
+            <ul><li>Travertino no piso e nas paredes</li><li>Metais em latão escovado</li><li>Bancada dupla</li></ul>
+          </article>
+          <article class="bloco" data-vitrine="4">
+            <p class="sobre-titulo">A fachada</p>
+            <h3 class="serifa">Madeira, vidro e muito verde.</h3>
+            <p>Brises de madeira filtram o sol da tarde e cada varanda tem jardineira própria, irrigada pelo condomínio.</p>
+            <ul><li>Brises de cumaru</li><li>Guarda-corpo em vidro</li><li>Jardineiras em todos os andares</li></ul>
+          </article>
+          <article class="bloco" data-vitrine="5">
+            <p class="sobre-titulo">O lugar</p>
+            <h3 class="serifa">Da portaria pra areia em 30 passos.</h3>
+            <p>Acesso direto à praia pelo jardim, sem atravessar rua. Mar calmo de enseada, bom pra criança e pra caiaque.</p>
+            <ul><li>Acesso privativo à praia</li><li>Guarda-volumes de praia</li><li>Ducha no jardim</li></ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="acabamentos" style="padding-top:0">
+    <div class="envolve acab">
+      <div class="foto rv-foto"><img src="img/materiais.webp" alt="Amostras dos acabamentos: madeira cumaru, travertino, linho e metais em latão" width="1024" height="1024" loading="lazy" decoding="async"></div>
+      <div>
+        <div class="cabeca">
+          <p class="sobre-titulo">Acabamentos</p>
+          <h2 class="serifa">Materiais que aguentam a maresia.</h2>
+          <p>Escolhidos pra durar na beira do mar e ficar mais bonitos com o tempo.</p>
+        </div>
+        <ul class="materiais">
+          <li><b>Cumaru</b><span>portas, brises e decks</span></li>
+          <li><b>Travertino</b><span>banheiros e áreas comuns</span></li>
+          <li><b>Latão escovado</b><span>metais e puxadores</span></li>
+          <li><b>Linho</b><span>cortinas do decorado</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="janela-sec" id="lazer" aria-label="Lazer na cobertura">
+    <div class="janela-palco" id="janela-palco">
+      <div class="janela-titulo" id="janela-titulo">
+        <h2 class="serifa">Lá em cima, a piscina termina no horizonte.</h2>
+      </div>
+      <div class="janela" id="janela">
+        <img id="foto-piscina" src="img/piscina.webp" alt="Piscina de borda infinita na cobertura, com o mar ao entardecer" width="2000" height="1116" loading="lazy" decoding="async">
+        <div class="janela-escuro" id="janela-escuro"></div>
+      </div>
+      <div class="janela-texto" id="janela-texto">
+        <div class="envolve">
+          <h3 class="serifa">Cobertura inteira para os moradores.</h3>
+          <ul class="itens">
+            <li>Piscina de borda infinita</li><li>Academia com vista mar</li><li>Espaço gourmet</li><li>Sauna e spa</li><li>Salão de festas</li><li>Brinquedoteca</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="areas">
+    <div class="envolve">
+      <div class="cabeca">
+        <p class="sobre-titulo">Áreas comuns</p>
+        <h2 class="serifa">O prédio inteiro pensado pra quem mora.</h2>
+      </div>
+      <div class="galeria">
+        <figure><div class="foto rv-foto"><img src="img/lobby.webp" alt="Lobby de pé-direito duplo com painéis de madeira e jardim tropical" width="1344" height="756" loading="lazy" decoding="async"></div><figcaption>Lobby com pé-direito duplo, aberto pro jardim.</figcaption></figure>
+        <figure><div class="foto rv-foto"><img src="img/academia.webp" alt="Academia com janelas do piso ao teto voltadas para o mar" width="1344" height="756" loading="lazy" decoding="async"></div><figcaption>Academia com vista pro mar.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="empreendimentos">
+    <div class="envolve">
+      <div class="cabeca">
+        <p class="sobre-titulo">Empreendimentos</p>
+        <h2 class="serifa">Três prédios. Um em cada fase.</h2>
+        <p>Do lançamento à chave na mão: veja o que está à venda, o que está subindo e o que já tem morador.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="foto rv-foto"><img src="img/hero.webp" alt="Render do Arrebentação" width="2000" height="1116" style="object-position:22% 50%" loading="lazy" decoding="async"><span class="fase lancamento">Lançamento</span></div>
+          <div class="corpo">
+            <h3 class="serifa">Arrebentação</h3>
+            <p class="onde">Praia do Farol</p>
+            <dl><div><dt>Andares</dt><dd>18</dd></div><div><dt>Área</dt><dd>98 a 268 m²</dd></div><div><dt>Suítes</dt><dd>2 a 4</dd></div><div><dt>Entrega</dt><dd>dez/2029</dd></div></dl>
+            <a class="btn btn-escuro" href="#plantas">Ver as plantas</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="foto rv-foto"><img src="img/obra-3-fachada.webp" alt="Mirante Leste em construção, com a fachada quase pronta e a grua" width="1344" height="756" loading="lazy" decoding="async" style="object-position:58% 50%"><span class="fase em-obra">Em obra</span></div>
+          <div class="corpo">
+            <h3 class="serifa">Mirante Leste</h3>
+            <p class="onde">Enseada Leste</p>
+            <dl><div><dt>Andares</dt><dd>15</dd></div><div><dt>Área</dt><dd>156 m²</dd></div><div><dt>Suítes</dt><dd>3</dd></div><div><dt>Entrega</dt><dd>jun/2027</dd></div></dl>
+            <div class="progresso"><div><i></i></div><span>62% concluído</span></div>
+            <a class="btn btn-escuro" href="#obra">Acompanhar a obra</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="foto rv-foto"><img src="img/ancora.webp" alt="Edifício Casa Âncora pronto, de frente para a praia" width="1200" height="896" loading="lazy" decoding="async"><span class="fase">Entregue</span></div>
+          <div class="corpo">
+            <h3 class="serifa">Casa Âncora</h3>
+            <p class="onde">Praia Mansa</p>
+            <dl><div><dt>Andares</dt><dd>7</dd></div><div><dt>Área</dt><dd>210 m²</dd></div><div><dt>Suítes</dt><dd>4</dd></div><div><dt>Entregue</dt><dd>2025</dd></div></dl>
+            <a class="btn btn-escuro" data-wa data-msg="Olá! Quero saber das unidades disponíveis no Casa Âncora." href="#contato">Ver unidades à venda</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="obra-sec escura" id="obra">
+    <div class="obra-palco">
+      <div class="envolve obra-grade">
+        <div class="obra-fotos" id="obra-fotos">
+          <img src="img/obra-1-fundacao.webp" alt="Mirante Leste em março de 2025, na fundação" width="1344" height="756" loading="lazy" decoding="async">
+          <img src="img/obra-2-estrutura.webp" alt="Mirante Leste em dezembro de 2025, com a estrutura subindo" width="1344" height="756" loading="lazy" decoding="async">
+          <img src="img/obra-3-fachada.webp" alt="Mirante Leste em dezembro de 2026, com a fachada quase pronta" width="1344" height="756" loading="lazy" decoding="async">
+          <img src="img/obra-4-pronto.webp" alt="Imagem ilustrativa do Mirante Leste pronto, à noite" width="1344" height="756" loading="lazy" decoding="async">
+          <span class="obra-data" id="obra-data">Março de 2025</span>
+        </div>
+        <div class="obra-info">
+          <p class="sobre-titulo">Acompanhe a obra</p>
+          <h2 class="serifa obra-titulo">Mirante Leste, da fundação à chave.</h2>
+          <p class="obra-txt">Quem comprou na planta vê a obra pelo site. Todo mês entra foto nova, sempre do mesmo ângulo.</p>
+          <div class="grande"><b class="num" id="obra-pct">12</b><span id="obra-leg">% em março de 2025</span></div>
+          <div class="tempo-trilho"><i id="tempo-fill"></i></div>
+          <ol class="tempo" id="tempo">
+            <li><i></i><b>Fundação</b><span>mar/2025</span></li>
+            <li><i></i><b>Estrutura</b><span>dez/2025</span></li>
+            <li><i></i><b>Fachada</b><span>hoje</span></li>
+            <li><i></i><b>Entrega</b><span>jun/2027</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="secao" id="sobre" style="padding-top:0">
+    <div class="envolve">
+      <div class="cabeca">
+        <p class="sobre-titulo">A incorporadora</p>
+        <h2 class="serifa">Doze anos construindo de frente pro mar.</h2>
+        <p>Uma incorporadora pequena de propósito: poucos prédios por vez, cada um acompanhado de perto, do terreno à vistoria final.</p>
+      </div>
+      <div class="duas">
+        <div class="foto rv-foto"><img src="img/familia.webp" alt="Família tomando café da manhã na varanda gourmet de frente para o mar" width="1344" height="756" loading="lazy" decoding="async"></div>
+        <div class="foto rv-foto"><img src="img/engenheiro.webp" alt="Engenheiro conferindo o projeto na obra, com o mar ao fundo" width="1152" height="864" loading="lazy" decoding="async"></div>
+      </div>
+      <p class="legenda">Imagens ilustrativas.</p>
+      <ul class="numeros">
+        <li><b class="num" data-conta="9">9</b><span>prédios entregues</span></li>
+        <li><b class="num" data-conta="640">640</b><span>famílias morando</span></li>
+        <li><b class="num" data-conta="0">0</b><span>entregas atrasadas</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao escura final" id="contato">
+    <div class="final-fundo" aria-hidden="true"><img src="img/decorado.webp" alt="" width="1344" height="756" loading="lazy" decoding="async"></div>
+    <svg class="onda-final" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q 12.5 3 25 10 T 50 10 T 75 10 T 100 10 T 125 10 T 150 10 T 175 10 T 200 10 T 225 10 T 250 10 T 275 10 T 300 10 T 325 10 T 350 10 T 375 10 T 400 10" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+    <div class="envolve">
+      <div class="cabeca">
+        <p class="sobre-titulo">Decorado aberto</p>
+        <h2 class="serifa">Visite o decorado do Arrebentação.</h2>
+        <p>Agende pelo WhatsApp e receba a tabela de preços e as condições de pagamento direto com a incorporadora.</p>
+      </div>
+      <div class="acoes"><a class="btn btn-ouro" data-wa href="#contato">Agendar visita no WhatsApp</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="envolve">
+    <div class="info">
+      <div><strong>Linha d'Água Incorporadora</strong><br>Litoral norte de Santa Catarina</div>
+      <div>CNPJ <span data-config="cnpj"></span><br>Registro de incorporação <span data-config="registro"></span></div>
+      <div>Imagens ilustrativas.<br>Empresa fictícia, site modelo da Veyroni.</div>
+    </div>
+  </div>
+  <p class="marca-gigante larga" id="marca-gigante" aria-hidden="true">Linha d'Água</p>
+</footer>
+
+<div class="barra-fixa" id="barra-fixa"><a class="btn btn-ouro" data-wa href="#contato">Falar no WhatsApp</a></div>
+
+
+<script>
+var CONFIG = {
+  nome: "Linha d'Água Incorporadora",
+  whatsapp: "5547900000000",
+  mensagem: "Olá! Vi o site e quero saber mais sobre o Arrebentação.",
+  cnpj: "[CONFIRMAR]",
+  registro: "[CONFIRMAR]"
+};
+
+(function () {
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var animar = document.documentElement.classList.contains('js-intro');
+  var $ = function (id) { return document.getElementById(id); };
+
+  document.querySelectorAll('[data-wa]').forEach(function (a) {
+    var msg = a.getAttribute('data-msg') || CONFIG.mensagem;
+    a.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  document.querySelectorAll('[data-config]').forEach(function (el) { el.textContent = CONFIG[el.getAttribute('data-config')] || ''; });
+  $('foto-base').src = $('foto-hero').src;
+
+  function lim(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function fase(q, a, b) { return lim((q - a) / (b - a), 0, 1); }
+  function suave(t) { return 1 - Math.pow(1 - t, 3); }
+  function suaveIO(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  // palavras em máscara
+  function dividir(el) {
+    var txt = el.textContent.trim();
+    el.setAttribute('aria-label', txt);
+    el.innerHTML = txt.split(/\s+/).map(function (w, i) { return '<span class="w" aria-hidden="true"><span style="--i:' + i + '">' + w + '</span></span>'; }).join(' ');
+  }
+  if (animar) {
+    document.querySelectorAll('.secao h2,.janela-titulo h2,.janela-texto h3,.bloco h3').forEach(function (h) { dividir(h); h.classList.add('mascara'); });
+    var mg = $('marca-gigante'); mg.innerHTML = mg.textContent.split('').map(function (c, i) { return '<span class="w"><span style="--i:' + i + '">' + (c === ' ' ? '&nbsp;' : c) + '</span></span>'; }).join('');
+  }
+
+  // ===== abertura =====
+  var intro = document.querySelector('.intro'), palco = $('palco'), quadro = $('quadro'), frente = $('frente'),
+      revela = $('revela'), fotoReal = $('foto-hero'), linha = $('linha'), cota = $('cota'),
+      veu = $('veu'), sol = $('sol'), abre = $('abre'), dica = $('dica'), medidor = $('medidor'),
+      andarTxt = $('andar-txt'), andarBarra = $('andar-barra'), regua = $('regua'),
+      gigante = $('gigante'), giganteC = $('gigante-contorno'), italicoW = Array.prototype.slice.call($('italico').querySelectorAll('.w>span')),
+      cabecalho = $('cabecalho'), barraFixa = $('barra-fixa'),
+      veuLado = $('veu-lado'), infoPartes = Array.prototype.slice.call($('hero-info').children), italicoEl = $('italico');
+
+  var odo = $('andar-n'), digitos = '0123456789'.split('').map(function (d) { return '<span>' + d + '</span>'; }).join('');
+  odo.innerHTML = '<span class="col">' + digitos + '</span><span class="col">' + digitos + '</span>';
+  var odoCols = odo.querySelectorAll('.col');
+  var ticks = [];
+  for (var k = 0; k <= 18; k++) {
+    var t = document.createElement('i');
+    t.style.top = (100 - k / 18 * 100) + '%';
+    if (k && k % 6 === 0) t.setAttribute('data-n', k);
+    regua.appendChild(t); ticks.push(t);
+  }
+
+  var alvo = 0, q = 0, secCards = $('empreendimentos'), janelaSec = $('lazer'), obraSec = $('obra');
+  var AR = 1376 / 768, BASE = 0.78, TOPO = 0.068, ANDARES = 18, TORRE_X = 0.233;
+  var W, H, fW, fH, fL, mobile, zoomS, zoomY, zoomX;
+  function medir() {
+    W = window.innerWidth; H = palco.clientHeight; mobile = W < 760;
+    if (mobile) { fH = H; fW = H * AR; fL = Math.min(0, Math.max(W - fW, W / 2 - TORRE_X * fW)); }
+    else { fW = Math.max(W, H * AR); fH = fW / AR; fL = 0; }
+    [quadro, frente].forEach(function (el) { el.style.width = fW + 'px'; el.style.height = fH + 'px'; el.style.left = fL + 'px'; el.style.transformOrigin = (TORRE_X * fW) + 'px 0px'; });
+    if (mobile) { cota.style.left = 'auto'; cota.style.right = (fW + fL - W + 20) + 'px'; }
+    else { cota.style.right = 'auto'; cota.style.left = (24 - fL) + 'px'; }
+    // no celular, no fim, a câmera afasta pra caber o nome atrás da torre
+    zoomS = mobile ? .62 : 1; zoomY = mobile ? 40 : 0; zoomX = 0;
+    encaixar(); guardarMedidas();
+    alvo = progresso(); q = alvo; desenhar(q);
+  }
+  // medidas guardadas: o laço só lê scrollY, nunca o layout
+  var M = {};
+  function guardarMedidas() {
+    M.introH = intro.offsetHeight; M.introTop = intro.offsetTop;
+    M.janTop = janelaSec.offsetTop; M.janH = janelaSec.offsetHeight;
+    M.cardsTop = secCards.offsetTop; M.cardsH = secCards.offsetHeight;
+    M.obraTop = obraSec.offsetTop; M.obraH = obraSec.offsetHeight;
+  }
+  function progresso() {
+    if (!animar) return 1;
+    return lim((window.scrollY - M.introTop) / (M.introH - H), 0, 1);
+  }
+  // escreve no estilo só quando o valor muda
+  function css(el, prop, v) {
+    var c = el._c || (el._c = {});
+    if (c[prop] !== v) { c[prop] = v; el.style[prop] = v; }
+  }
+  // o nome gigante e a frase em itálico se medem e cabem em qualquer tela
+  function encaixar() {
+    var alvoG = mobile ? gigante.querySelector('.m') : gigante.querySelector('.d');
+    gigante.style.fontSize = '100px';
+    var larg = alvoG.getBoundingClientRect().width || 1;
+    gigante.style.fontSize = Math.min(mobile ? 150 : 420, 100 * (W * (mobile ? .9 : .952)) / larg) + 'px';
+    giganteC.style.fontSize = gigante.style.fontSize;
+    var it = $('italico');
+    it.style.fontSize = '';
+    var disp = W - it.offsetLeft - (mobile ? 16 : 28);
+    if (it.scrollWidth > disp) it.style.fontSize = (parseFloat(getComputedStyle(it).fontSize) * disp / it.scrollWidth) + 'px';
+  }
+  // posição na tela de um ponto da imagem, com o zoom atual
+  function naTela(fx, fy, s, ty) {
+    var ox = TORRE_X * fW;
+    return [fL + ox + (fx * fW - ox) * s, ty + fy * fH * s];
+  }
+  var textos = ['Tudo começa no nível do mar.', 'Fundação e térreo com portaria.', 'Estrutura sobe, andar por andar.', 'Fachada em madeira e vidro.', 'Cobertura com piscina de borda infinita.'];
+  var ultimoAndar = -1, ultimoTexto = -1;
+  function desenhar(q) {
+    var r = fase(q, .06, .48), borda = 1 - r, y = borda * fH;
+    css(revela, 'transform', 'translate3d(0,' + y + 'px,0)');
+    css(fotoReal, 'transform', 'translate3d(0,' + (-y) + 'px,0)');
+    css(linha, 'transform', 'translate3d(0,' + y + 'px,0)');
+    css(linha, 'opacity', Math.min(fase(q, .04, .08), 1 - fase(q, .48, .52)));
+    css(regua, 'opacity', 1 - fase(q, .48, .54));
+
+    // câmera: aproxima no começo; no celular afasta no momento 2 e volta no 3
+    var z = suaveIO(fase(q, .5, .58)) * (1 - suaveIO(fase(q, .76, .84)));
+    var sF = 1 - (1 - zoomS) * z, ty = zoomY * z, tx = zoomX * z;
+    var s = (1.08 - .08 * suave(r)) * sF;
+    var tr = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + s + ')';
+    css(quadro, 'transform', tr); css(frente, 'transform', tr);
+    css(frente, 'opacity', fase(q, .48, .49));
+
+    var a = fase(q, .02, .065);
+    css(abre, 'opacity', 1 - a);
+    css(abre, 'transform', 'translate3d(0,' + (-60 * a) + 'px,0)');
+    dica.classList.toggle('some', q > .012);
+
+    var mIn = fase(q, .06, .1), mOut = fase(q, .48, .52);
+    css(medidor, 'opacity', mIn * (1 - mOut));
+    css(medidor, 'transform', 'translate3d(0,' + (24 * (1 - mIn) - 24 * mOut) + 'px,0)');
+    var andar = Math.round(lim((BASE - borda) / (BASE - TOPO), 0, 1) * ANDARES);
+    if (andar !== ultimoAndar) {
+      ultimoAndar = andar;
+      css(odoCols[0], 'transform', 'translateY(' + (-Math.floor(andar / 10) * 10) + '%)');
+      css(odoCols[1], 'transform', 'translateY(' + (-(andar % 10) * 10) + '%)');
+      css(andarBarra, 'transform', 'scaleX(' + (andar / ANDARES) + ')');
+      for (var k = 0; k < ticks.length; k++) ticks[k].classList.toggle('on', andar > 0 && k <= andar);
+      cota.textContent = andar === 0 ? 'Nível do mar' : andar === 1 ? 'Térreo' : andar === ANDARES ? 'Cobertura' : andar + 'º andar';
+      var t = andar === 0 ? 0 : andar <= 2 ? 1 : andar <= 9 ? 2 : andar <= 15 ? 3 : 4;
+      if (t !== ultimoTexto) { ultimoTexto = t; andarTxt.textContent = textos[t]; }
+    }
+
+    css(sol, 'opacity', fase(q, .3, .55) * (1 - .6 * fase(q, .52, .62)));
+    // momento 2: nome gigante atrás da torre
+    var sai = fase(q, .76, .83), saiS = suave(sai);
+    css(veu, 'opacity', fase(q, .5, .58) * (1 - sai));
+    var g = suave(fase(q, .53, .63));
+    var gT = 'translate3d(0,' + (60 * (1 - g) - 80 * saiS) + 'px,0)';
+    css(gigante, 'opacity', g * (1 - saiS)); css(gigante, 'transform', gT);
+    css(giganteC, 'opacity', g * (1 - saiS)); css(giganteC, 'transform', gT);
+    css(italicoEl, 'opacity', 1 - saiS);
+    italicoW.forEach(function (w, i) {
+      var p = suave(fase(q, .58 + i * .01, .65 + i * .01));
+      css(w, 'transform', 'translate3d(0,' + (110 * (1 - p)) + '%,0)');
+    });
+
+    // momento 3: o topo com as informações
+    css(veuLado, 'opacity', fase(q, .78, .86));
+    infoPartes.forEach(function (el, i) {
+      var p = suave(fase(q, .82 + i * .016, .9 + i * .016));
+      css(el, 'opacity', p);
+      css(el, 'transform', 'translate3d(0,' + (28 * (1 - p)) + 'px,0)');
+    });
+  }
+
+  // ===== janela que cresce =====
+  var janela = $('janela'), janelaEscuro = $('janela-escuro'), janelaImg = $('foto-piscina'), janelaTit = $('janela-titulo'), janelaTxt = $('janela-texto');
+  function desenharJanela(sy) {
+    if (sy + H < M.janTop || sy > M.janTop + M.janH) return;
+    var p = lim((sy - M.janTop) / (M.janH - H), 0, 1);
+    var e = suaveIO(fase(p, .08, .62));
+    var s0 = W < 760 ? .7 : .44;
+    var s = s0 + (1 - s0) * e;
+    css(janela, 'transform', 'translate3d(0,' + ((1 - e) * H * .08) + 'px,0) scale(' + s + ')');
+    janela.classList.toggle('cheia', e > .995);
+    css(janelaImg, 'transform', 'scale(' + (1.05 - .05 * e).toFixed(4) + ')');
+    css(janelaTit, 'opacity', 1 - fase(p, .1, .32));
+    css(janelaTit, 'transform', 'translate3d(0,' + (-50 * fase(p, .1, .4)) + 'px,0)');
+    var tx = suave(fase(p, .66, .84));
+    css(janelaEscuro, 'opacity', fase(p, .6, .8));
+    css(janelaTxt, 'opacity', tx);
+    css(janelaTxt, 'transform', 'translate3d(0,' + (30 * (1 - tx)) + 'px,0)');
+  }
+
+  // ===== obra: a foto troca de etapa conforme rola =====
+  var obraImgs = Array.prototype.slice.call(document.querySelectorAll('#obra-fotos img')),
+      tempoLis = Array.prototype.slice.call(document.querySelectorAll('#tempo li')),
+      obraPct = $('obra-pct'), obraLeg = $('obra-leg'), obraData = $('obra-data'), tempoFill = $('tempo-fill');
+  var ETAPAS = [[12, '% em março de 2025', 'Março de 2025'], [38, '% em dezembro de 2025', 'Dezembro de 2025'], [62, '% concluída hoje', 'Dezembro de 2026'], [100, '% na entrega, junho de 2027', 'Prédio pronto, imagem ilustrativa']];
+  var obraUlt = -1, obraNum = -1;
+  function desenharObra(sy) {
+    if (sy + H < M.obraTop || sy > M.obraTop + M.obraH) return;
+    var p = lim((sy - M.obraTop) / (M.obraH - H), 0, 1);
+    var t = fase(p, .1, .9) * 3;
+    obraImgs.forEach(function (im, i) {
+      if (!i) return;
+      var o = lim(t - i + 1, 0, 1);
+      css(im, 'opacity', +o.toFixed(3));
+      css(im, 'transform', 'scale(' + (1.05 - .05 * o).toFixed(4) + ')');
+    });
+    css(tempoFill, 'transform', 'scaleX(' + (t / 3).toFixed(4) + ')');
+    var e = Math.min(3, Math.floor(t + .5));
+    var k = Math.min(2, Math.floor(t)), f = t - k;
+    var n = Math.round(ETAPAS[k][0] + (ETAPAS[k + 1][0] - ETAPAS[k][0]) * f);
+    if (n !== obraNum) { obraNum = n; obraPct.textContent = n; }
+    if (e !== obraUlt) {
+      obraUlt = e; obraLeg.textContent = ETAPAS[e][1]; obraData.textContent = ETAPAS[e][2];
+      tempoLis.forEach(function (li, i) { li.classList.toggle('on', i <= e); });
+    }
+  }
+
+  // ===== laço de rolagem =====
+  var rodando = false, cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var tAnt = 0;
+  function quadroRolagem(t) {
+    var sy = window.scrollY;
+    var dt = tAnt ? Math.min(t - tAnt, 64) : 16.7; tAnt = t;
+    alvo = progresso();
+    q += (alvo - q) * (1 - Math.pow(.89, dt / 16.7)); // mesma suavidade em 60 Hz, 120 Hz ou 144 Hz
+    if (Math.abs(alvo - q) < .0004) q = alvo;
+    var fimIntro = M.introTop + M.introH - sy;
+    if (fimIntro > 0) desenhar(q);
+    var solido = fimIntro < 80, mostra = fimIntro < H * .6;
+    if (solido !== cabecalho._s) { cabecalho._s = solido; cabecalho.classList.toggle('solido', solido); }
+    if (mostra !== barraFixa._s) { barraFixa._s = mostra; barraFixa.classList.toggle('mostra', mostra); }
+    if (animar) { desenharJanela(sy); desenharObra(sy); }
+    if (animar && W >= 960 && sy + H > M.cardsTop && sy < M.cardsTop + M.cardsH) {
+      var pc = (M.cardsTop - sy + M.cardsH / 2 - H / 2) / H;
+      cards.forEach(function (c, i) { css(c, 'transform', 'translate3d(0,' + ((i - 1) * pc * 70).toFixed(1) + 'px,0)'); });
+    }
+    if (q !== alvo) requestAnimationFrame(quadroRolagem); else { rodando = false; tAnt = 0; }
+  }
+  function pedir() { if (!rodando) { rodando = true; requestAnimationFrame(quadroRolagem); } }
+  window.addEventListener('scroll', pedir, { passive: true });
+  // no celular a barra do navegador some e volta: só refaz as medidas se a largura mudar ou a altura mudar muito
+  var ultW = 0, ultH = 0;
+  window.addEventListener('resize', function () {
+    var w = window.innerWidth, h = window.innerHeight;
+    if (w === ultW && Math.abs(h - ultH) < 120) return;
+    ultW = w; ultH = h; medir(); pedir();
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { medir(); pedir(); });
+  window.addEventListener('load', function () { guardarMedidas(); pedir(); });
+  if (!animar) { document.querySelectorAll('#obra-fotos img').forEach(function (im, i) { im.style.opacity = i === 2 ? 1 : 0; }); janela.classList.add('cheia'); $('janela-escuro').style.opacity = 1; janelaTxt.style.opacity = 1; janelaTit.style.opacity = 0; }
+  ultW = window.innerWidth; ultH = window.innerHeight;
+  medir(); pedir();
+
+  // ===== vitrine fixa =====
+  var vitrineImgs = $('vitrine').querySelectorAll('img');
+  var ioBloco = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      document.querySelectorAll('.bloco').forEach(function (b) { b.classList.toggle('ativo', b === e.target); });
+      var n = +e.target.getAttribute('data-vitrine');
+      vitrineImgs.forEach(function (im, i) { im.classList.toggle('ativa', i === n); });
+    });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('.bloco').forEach(function (b) { ioBloco.observe(b); });
+
+  // ===== contadores e aparições =====
+  function contar(el) {
+    var fim = +el.getAttribute('data-conta'), sufixo = el.textContent.indexOf('%') > -1 ? '%' : '';
+    if (reduz || fim === 0) { el.textContent = fim + sufixo; return; }
+    var ini = performance.now(), dur = 1300;
+    (function passo(t) {
+      var p = Math.min(1, (t - ini) / dur);
+      el.textContent = Math.round(fim * suave(p)) + sufixo;
+      if (p < 1) requestAnimationFrame(passo);
+    })(ini);
+  }
+  var ioFoto = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visivel'); ioFoto.unobserve(e.target); } });
+  }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.rv-foto').forEach(function (el) { ioFoto.observe(el); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      el.classList.add('visivel');
+      if (el.hasAttribute('data-conta')) contar(el);
+      if (el.id === 'etapas') el.querySelectorAll('[data-conta]').forEach(contar);
+      if (el.id === 'mesa') mostrarPlanta(0, true);
+      io.unobserve(el);
+    });
+  }, { threshold: .25, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.mascara,.card,#etapas,#mesa,#marca-gigante,[data-conta]').forEach(function (el) {
+    if (el.id === 'area-n') return;
+    if (el.hasAttribute('data-conta') && !reduz) el.textContent = '0' + (el.textContent.indexOf('%') > -1 ? '%' : '');
+    io.observe(el);
+  });
+
+  // ===== plantas (desenha e inclina em 3D) =====
+  var PLANTAS = [
+    { area: 98, msg: 'Olá! Quero a tabela do Arrebentação, planta de 2 suítes (98 m²).',
+      itens: ['2 suítes, uma com closet', 'Living integrado à cozinha', 'Varanda gourmet com churrasqueira', '2 vagas de garagem'],
+      salas: [[0,0,140,120,'Suíte 1'],[140,0,130,120,'Suíte 2'],[270,0,130,70,'Banhos'],[270,70,130,50,'Serviço'],[0,120,250,120,'Living'],[250,120,150,120,'Cozinha'],[0,240,400,60,'Varanda gourmet',1]] },
+    { area: 142, msg: 'Olá! Quero a tabela do Arrebentação, planta de 3 suítes (142 m²).',
+      itens: ['3 suítes, master com closet e banheira', 'Living com pé-direito de 2,90 m', 'Varanda gourmet de ponta a ponta', '2 vagas e depósito privativo'],
+      salas: [[0,0,150,130,'Suíte master'],[150,0,125,130,'Suíte 2'],[275,0,125,130,'Suíte 3'],[0,130,250,110,'Living'],[250,130,150,110,'Cozinha'],[0,240,400,60,'Varanda gourmet',1]] },
+    { area: 268, msg: 'Olá! Quero a tabela da cobertura do Arrebentação (268 m²).',
+      itens: ['4 suítes, master com vista mar', 'Terraço com piscina privativa', 'Cozinha gourmet integrada', '3 vagas e depósito privativo'],
+      salas: [[0,0,130,90,'Suíte master'],[130,0,90,90,'Suíte 2'],[220,0,90,90,'Suíte 3'],[310,0,90,90,'Suíte 4'],[0,90,250,110,'Living'],[250,90,150,110,'Cozinha'],[0,200,260,100,'Terraço',1],[260,200,140,100,'Piscina',1]] }
+  ];
+  var NS = 'http://www.w3.org/2000/svg', p3 = $('planta3d'), mesa = $('mesa'),
+      areaN = $('area-n'), areaLista = $('area-lista'), areaBtn = $('area-btn'), timerPe = null, atual = -1;
+  function svg(cls, z) {
+    var s = document.createElementNS(NS, 'svg');
+    s.setAttribute('viewBox', '-6 -6 412 312'); s.setAttribute('class', 'camada ' + cls); s.style.setProperty('--z', z + 'px');
+    return s;
+  }
+  function ret(pai, d, cls, i) {
+    var r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', d[0]); r.setAttribute('y', d[1]); r.setAttribute('width', d[2]); r.setAttribute('height', d[3]);
+    r.setAttribute('pathLength', '1'); if (cls) r.setAttribute('class', cls); if (i != null) r.style.setProperty('--i', i);
+    pai.appendChild(r);
+  }
+  function montar(pl) {
+    p3.innerHTML = '';
+    var piso = svg('piso', 0);
+    pl.salas.forEach(function (s) { ret(piso, s, s[5] ? 'ext' : ''); });
+    p3.appendChild(piso);
+    [6, 12, 18].forEach(function (z) {
+      var pa = svg('parede', z);
+      ret(pa, [0, 0, 400, 300], 'contorno');
+      pl.salas.forEach(function (s) { ret(pa, s); });
+      p3.appendChild(pa);
+    });
+    var topo = svg('traco-planta', 24);
+    ret(topo, [0, 0, 400, 300], 'contorno', 0);
+    pl.salas.forEach(function (s, i) { ret(topo, s, '', i + 1); });
+    p3.appendChild(topo);
+    var rot = svg('rotulos', 26), g = document.createElementNS(NS, 'g');
+    pl.salas.forEach(function (s, i) {
+      var t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', s[0] + s[2] / 2); t.setAttribute('y', s[1] + s[3] / 2 + 5); t.style.setProperty('--i', i);
+      t.textContent = s[4]; g.appendChild(t);
+    });
+    rot.appendChild(g); p3.appendChild(rot);
+  }
+  function mostrarPlanta(n, primeira) {
+    if (n === atual && !primeira) return;
+    atual = n;
+    var pl = PLANTAS[n];
+    clearTimeout(timerPe);
+    p3.classList.remove('em-pe');
+    mesa.classList.add('sem-transicao'); mesa.classList.remove('desenhada');
+    montar(pl);
+    void p3.offsetWidth;
+    mesa.classList.remove('sem-transicao');
+    requestAnimationFrame(function () { mesa.classList.add('desenhada'); });
+    timerPe = setTimeout(function () { p3.classList.add('em-pe'); }, reduz ? 0 : 1500);
+    areaN.setAttribute('data-conta', pl.area); contar(areaN);
+    areaLista.innerHTML = pl.itens.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+    areaBtn.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(pl.msg);
+    document.querySelectorAll('.aba').forEach(function (b) { b.setAttribute('aria-selected', String(+b.getAttribute('data-planta') === n)); });
+  }
+  document.querySelectorAll('.aba').forEach(function (b) { b.addEventListener('click', function () { mostrarPlanta(+b.getAttribute('data-planta')); }); });
+  montar(PLANTAS[0]);
+  areaLista.innerHTML = PLANTAS[0].itens.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+})();
+</script>
+</body>
+</html>
