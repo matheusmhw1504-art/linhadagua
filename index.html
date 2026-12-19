@@ -90,7 +90,7 @@ a{color:inherit}
 
 /* ===== abertura ===== */
 .intro{position:relative;height:100vh;height:100svh;background:var(--abismo)}
-.js-intro .intro{height:1000vh}
+.js-intro .intro{height:1150vh}
 .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;contain:layout paint;color:var(--branco)}
 .quadro,.frente{position:absolute;left:0;top:0;will-change:transform}
 .quadro img{position:absolute;inset:0;width:100%;height:100%}
@@ -214,10 +214,10 @@ section{scroll-margin-top:var(--topo)}
 .sobre-titulo{font-size:15px;color:var(--teca);font-weight:600;margin-bottom:18px}
 .escura .sobre-titulo{color:var(--ouro)}
 .mascara .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
-.mascara .w>span{display:inline-block;transform:translateY(108%);transition:transform 1000ms var(--ease-out);transition-delay:calc(var(--i) * 55ms)}
+.mascara .w>span{display:inline-block;transform:translateY(108%);transition:transform 1400ms var(--ease-out);transition-delay:calc(var(--i) * 80ms)}
 .mascara.visivel .w>span{transform:none}
-.rv-foto{clip-path:inset(0 0 99% 0);transition:clip-path 1100ms var(--ease-in-out)}
-.rv-foto img{transform:scale(1.14);transition:transform 1500ms var(--ease-out)}
+.rv-foto{clip-path:inset(0 0 99% 0);transition:clip-path 1500ms var(--ease-in-out)}
+.rv-foto img{transform:scale(1.14);transition:transform 2100ms var(--ease-out)}
 .rv-foto.visivel{clip-path:inset(0 0 0 0)}
 .rv-foto.visivel img{transform:none}
 
@@ -236,11 +236,11 @@ section{scroll-margin-top:var(--topo)}
 /* vitrine fixa com textos rolando */
 .vitrine-grade{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,80px);margin-top:56px}
 .vitrine{position:sticky;top:calc(var(--topo) + 4vh);height:min(78vh,720px);border-radius:24px;overflow:hidden;background:var(--linho-2)}
-.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 900ms ease,transform 1400ms var(--ease-out)}
+.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1200ms ease,transform 1900ms var(--ease-out)}
 .vitrine img.ativa{opacity:1;transform:none}
 .vitrine .rotulo{position:absolute;left:20px;bottom:20px;background:rgba(247,244,239,.92);color:var(--tinta);font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px}
 .blocos{display:flex;flex-direction:column}
-.bloco{min-height:70vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;opacity:.28;transition:opacity 600ms ease}
+.bloco{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;opacity:.28;transition:opacity 900ms ease}
 .bloco.ativo{opacity:1}
 .bloco h3{font-size:clamp(38px,4.2vw,60px)}
 .bloco p{margin-top:18px;color:var(--tinta-suave);font-size:19px;max-width:28em}
@@ -269,7 +269,7 @@ section{scroll-margin-top:var(--topo)}
 .card dd{font-weight:600;font-size:17px}
 .card .progresso{margin:-8px 0 22px}
 .card .progresso div{height:6px;border-radius:6px;background:var(--linho-2);overflow:hidden}
-.card .progresso i{display:block;height:100%;background:var(--teca);transform-origin:left;transform:scaleX(0);transition:transform 1400ms var(--ease-out) 300ms}
+.card .progresso i{display:block;height:100%;background:var(--teca);transform-origin:left;transform:scaleX(0);transition:transform 1900ms var(--ease-out) 400ms}
 .card.visivel .progresso i{transform:scaleX(.62)}
 .card .progresso span{display:block;font-size:14px;color:var(--tinta-suave);margin-top:6px}
 .card .btn{margin-top:auto;align-self:flex-start}
@@ -304,21 +304,21 @@ section{scroll-margin-top:var(--topo)}
 .aba:active{transform:scale(.97)}
 .aba[aria-selected="true"]{background:var(--abismo);color:var(--branco)}
 .mesa{position:relative;aspect-ratio:4/3;perspective:1400px;display:flex;align-items:center;justify-content:center}
-.planta-3d{position:relative;width:92%;aspect-ratio:4/3;transform-style:preserve-3d;transition:transform 1200ms var(--ease-in-out)}
+.planta-3d{position:relative;width:92%;aspect-ratio:4/3;transform-style:preserve-3d;transition:transform 1700ms var(--ease-in-out)}
 .planta-3d.em-pe{transform:rotateX(54deg) rotateZ(-30deg) scale(.86)}
-.camada{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform 1200ms var(--ease-in-out),opacity 600ms ease}
+.camada{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform 1700ms var(--ease-in-out),opacity 900ms ease}
 .camada.parede{opacity:0}
 .planta-3d.em-pe .camada.parede{opacity:1}
 .planta-3d.em-pe .camada{transform:translateZ(var(--z))}
 .piso rect{fill:var(--cartao);stroke:none}
 .piso rect.ext{fill:var(--teca-clara);opacity:.55}
-.traco-planta rect{fill:none;stroke:var(--abismo);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 900ms var(--ease-in-out);transition-delay:calc(var(--i) * 90ms)}
+.traco-planta rect{fill:none;stroke:var(--abismo);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1300ms var(--ease-in-out);transition-delay:calc(var(--i) * 130ms)}
 .traco-planta rect.contorno{stroke-width:6}
 .desenhada .traco-planta rect{stroke-dashoffset:0}
 .sem-transicao .traco-planta rect{transition:none}
 .parede rect{fill:none;stroke:var(--petroleo-2);stroke-width:3;opacity:.35}
 .parede rect.contorno{stroke-width:6}
-.rotulos text{font-family:Archivo,system-ui,sans-serif;font-size:14px;font-weight:650;fill:var(--tinta);text-anchor:middle;opacity:0;transition:opacity 400ms ease;transition-delay:calc(500ms + var(--i) * 70ms)}
+.rotulos text{font-family:Archivo,system-ui,sans-serif;font-size:14px;font-weight:650;fill:var(--tinta);text-anchor:middle;opacity:0;transition:opacity 600ms ease;transition-delay:calc(800ms + var(--i) * 100ms)}
 .desenhada .rotulos text{opacity:1}
 .sem-transicao .rotulos text{transition:none}
 .mar-aviso{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:15px;color:var(--teca);font-weight:600}
@@ -332,7 +332,7 @@ section{scroll-margin-top:var(--topo)}
 @media (max-width:900px){.plantas{grid-template-columns:1fr}}
 
 /* janela que cresce até a tela inteira */
-.janela-sec{position:relative;height:330vh;background:var(--linho)}
+.janela-sec{position:relative;height:400vh;background:var(--linho)}
 .janela-palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .janela-titulo{position:absolute;left:0;right:0;top:calc(var(--topo) + 5vh);text-align:center;padding:0 20px;will-change:transform,opacity}
 .janela-titulo h2{font-size:clamp(40px,5.6vw,84px);max-width:14em;margin:0 auto}
@@ -374,7 +374,7 @@ section{scroll-margin-top:var(--topo)}
 .onda-final{z-index:1}
 /* obra: linha do tempo pela rolagem */
 .obra-sec{position:relative;height:auto}
-.js-intro .obra-sec{height:340vh}
+.js-intro .obra-sec{height:440vh}
 .obra-palco{padding:clamp(88px,11vw,150px) 0}
 .js-intro .obra-palco{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;padding:var(--topo) 0 0}
 .obra-grade{width:100%;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,4vw,64px);align-items:center}
@@ -420,7 +420,7 @@ section{scroll-margin-top:var(--topo)}
 .rodape strong{color:var(--branco)}
 .marca-gigante{display:block;font-size:12.6vw;line-height:.82;color:var(--linho);text-align:center;white-space:nowrap;margin-top:56px;letter-spacing:-.035em}
 .marca-gigante .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.04em}
-.marca-gigante .w>span{display:inline-block;transform:translateY(100%);transition:transform 1200ms var(--ease-out);transition-delay:calc(var(--i) * 70ms)}
+.marca-gigante .w>span{display:inline-block;transform:translateY(100%);transition:transform 1600ms var(--ease-out);transition-delay:calc(var(--i) * 95ms)}
 .marca-gigante.visivel .w>span{transform:none}
 .barra-fixa{display:none}
 @media (max-width:760px){
@@ -789,6 +789,7 @@ var CONFIG = {
   nome: "Linha d'Água Incorporadora",
   whatsapp: "5547900000000",
   mensagem: "Olá! Vi o site e quero saber mais sobre o Arrebentação.",
+  velocidadeSeta: 620, // pixels por segundo ao segurar a setinha (mais baixo = mais lento)
   cnpj: "[CONFIRMAR]",
   registro: "[CONFIRMAR]"
 };
@@ -1005,7 +1006,7 @@ var CONFIG = {
     var sy = window.scrollY;
     var dt = tAnt ? Math.min(t - tAnt, 64) : 16.7; tAnt = t;
     alvo = progresso();
-    q += (alvo - q) * (1 - Math.pow(.89, dt / 16.7)); // mesma suavidade em 60 Hz, 120 Hz ou 144 Hz
+    q += (alvo - q) * (1 - Math.pow(.915, dt / 16.7)); // mesma suavidade em 60 Hz, 120 Hz ou 144 Hz
     if (Math.abs(alvo - q) < .0004) q = alvo;
     var fimIntro = M.introTop + M.introH - sy;
     if (fimIntro > 0) desenhar(q);
@@ -1034,6 +1035,34 @@ var CONFIG = {
   ultW = window.innerWidth; ultH = window.innerHeight;
   medir(); pedir();
 
+  // ===== setinha pra baixo/cima: rolagem constante e macia (pra gravar vídeo) =====
+  var velAtual = 0, velAlvo = 0, posTecla = 0, teclaRodando = false, tTecla = 0;
+  function passoTecla(t) {
+    var dt = tTecla ? Math.min(t - tTecla, 50) : 16.7; tTecla = t;
+    velAtual += (velAlvo - velAtual) * (1 - Math.pow(.93, dt / 16.7)); // acelera e freia em ~0,4 s
+    if (velAlvo === 0 && Math.abs(velAtual) < 4) { velAtual = 0; teclaRodando = false; tTecla = 0; return; }
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    posTecla = lim(posTecla + velAtual * dt / 1000, 0, max);
+    window.scrollTo({ top: posTecla, behavior: 'instant' });
+    requestAnimationFrame(passoTecla);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var alvoEl = e.target;
+    if (alvoEl && alvoEl.closest && alvoEl.closest('input,textarea,select,[contenteditable]')) return;
+    if (e.key === 'ArrowDown') velAlvo = CONFIG.velocidadeSeta;
+    else if (e.key === 'ArrowUp') velAlvo = -CONFIG.velocidadeSeta;
+    else return;
+    e.preventDefault();
+    if (!teclaRodando) { teclaRodando = true; posTecla = window.scrollY; requestAnimationFrame(passoTecla); }
+  });
+  document.addEventListener('keyup', function (e) {
+    if ((e.key === 'ArrowDown' && velAlvo > 0) || (e.key === 'ArrowUp' && velAlvo < 0)) velAlvo = 0;
+  });
+  window.addEventListener('blur', function () { velAlvo = 0; });
+  // se a pessoa usar a roda do mouse no meio, a setinha recomeça da posição atual
+  window.addEventListener('wheel', function () { if (teclaRodando) posTecla = window.scrollY; }, { passive: true });
+
   // ===== vitrine fixa =====
   var vitrineImgs = $('vitrine').querySelectorAll('img');
   var ioBloco = new IntersectionObserver(function (es) {
@@ -1050,7 +1079,7 @@ var CONFIG = {
   function contar(el) {
     var fim = +el.getAttribute('data-conta'), sufixo = el.textContent.indexOf('%') > -1 ? '%' : '';
     if (reduz || fim === 0) { el.textContent = fim + sufixo; return; }
-    var ini = performance.now(), dur = 1300;
+    var ini = performance.now(), dur = 1900;
     (function passo(t) {
       var p = Math.min(1, (t - ini) / dur);
       el.textContent = Math.round(fim * suave(p)) + sufixo;
@@ -1137,7 +1166,7 @@ var CONFIG = {
     void p3.offsetWidth;
     mesa.classList.remove('sem-transicao');
     requestAnimationFrame(function () { mesa.classList.add('desenhada'); });
-    timerPe = setTimeout(function () { p3.classList.add('em-pe'); }, reduz ? 0 : 1500);
+    timerPe = setTimeout(function () { p3.classList.add('em-pe'); }, reduz ? 0 : 2200);
     areaN.setAttribute('data-conta', pl.area); contar(areaN);
     areaLista.innerHTML = pl.itens.map(function (t) { return '<li>' + t + '</li>'; }).join('');
     areaBtn.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(pl.msg);
