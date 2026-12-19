@@ -345,6 +345,42 @@ section{scroll-margin-top:var(--topo)}
 .itens{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;max-width:820px}
 .itens li{padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-size:16px}
 
+/* vitrine: cor do fundo, palavra gigante e contador de cena */
+#arrebentacao{position:relative;overflow-x:clip}
+.vitrine-cor i{position:absolute;inset:0;opacity:0;transition:opacity 1400ms ease;will-change:opacity}
+.vitrine-cor i.on{opacity:1}
+.vitrine-cor{position:absolute;inset:0;background:var(--linho);-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);pointer-events:none}
+#arrebentacao .envolve{position:relative}
+.blocos{position:relative}
+.bloco{position:relative;z-index:1}
+.palavra-fundo{position:sticky;top:calc(var(--topo) + 4vh);height:min(78vh,720px);margin-bottom:calc(-1 * min(78vh,720px));pointer-events:none;z-index:0}
+.palavra-fundo span{position:absolute;left:-2vw;top:50%;font-weight:750;font-variation-settings:"wdth" 62;font-size:clamp(110px,12.5vw,220px);line-height:.85;letter-spacing:-.01em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.3px rgba(138,90,54,.32);opacity:0;transform:translate3d(0,-30%,0);transition:opacity 900ms ease,transform 1400ms var(--ease-out);will-change:transform,opacity}
+.palavra-fundo span.ativa{opacity:1;transform:translate3d(0,-50%,0)}
+.palavra-fundo span.saiu{opacity:0;transform:translate3d(0,-70%,0)}
+.cena{position:absolute;right:20px;top:20px;display:flex;align-items:center;gap:12px;background:rgba(247,244,239,.92);color:var(--tinta);font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px}
+.cena i{display:block;width:64px;height:3px;border-radius:3px;background:rgba(27,33,39,.14);overflow:hidden}
+.cena b{display:block;height:100%;background:var(--teca);transform-origin:left;transform:scaleX(.1667);transition:transform 900ms var(--ease-out)}
+@media (max-width:900px){.palavra-fundo{display:none}}
+
+/* linhas de maré no fundo */
+.tem-mare{position:relative;overflow-x:clip}
+.tem-mare>.envolve{position:relative;z-index:1}
+.mare{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:0;overflow:hidden}
+.mare-baixo{top:auto;height:62%}
+.mare-acab{bottom:auto;height:80%}
+.mare-topo{bottom:auto;height:46%}
+.mare svg{position:absolute;left:0;top:0;width:200%;height:100%;overflow:visible;will-change:transform}
+.mare .a{animation:deriva 80s linear infinite}
+.mare .b{animation:deriva-volta 120s linear infinite}
+.mare:not(.ativa) svg{animation-play-state:paused}
+@keyframes deriva{to{transform:translate3d(-50%,0,0)}}
+@keyframes deriva-volta{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+.mare path{fill:none;stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3000ms var(--ease-in-out);transition-delay:calc(var(--i) * 140ms)}
+.mare.visivel path{stroke-dashoffset:0}
+.mare .a path{stroke:rgba(138,90,54,.22)}
+.mare .b path{stroke:rgba(201,148,74,.42)}
+@media (prefers-reduced-motion:reduce){.mare svg{animation:none}.mare path{transition:none;stroke-dashoffset:0}}
+
 /* acabamentos */
 .acab{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:center}
 .acab .foto{border-radius:24px;overflow:hidden;aspect-ratio:1}
@@ -521,7 +557,8 @@ section{scroll-margin-top:var(--topo)}
     </div>
   </section>
 
-  <section class="faixa-numeros secao" aria-label="O Arrebentação em números">
+  <section class="faixa-numeros secao tem-mare" aria-label="O Arrebentação em números">
+    <div class="mare mare-cheia" data-linhas="9" aria-hidden="true"></div>
     <div class="envolve">
       <div class="intro-txt">
         <h2 class="serifa">Uma torre só, na frente do mar.</h2>
@@ -536,7 +573,8 @@ section{scroll-margin-top:var(--topo)}
     </div>
   </section>
 
-  <section class="secao" id="plantas" style="padding-top:clamp(24px,4vw,48px)">
+  <section class="secao tem-mare" id="plantas" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="mare mare-baixo" data-linhas="10" aria-hidden="true"></div>
     <div class="envolve">
       <div class="cabeca">
         <p class="sobre-titulo">Plantas do Arrebentação</p>
@@ -563,6 +601,7 @@ section{scroll-margin-top:var(--topo)}
   </section>
 
   <section class="secao" id="arrebentacao">
+    <div class="vitrine-cor" id="vitrine-cor" aria-hidden="true"><i class="on" style="background:#ECE8E1"></i><i style="background:#F0E2D9"></i><i style="background:#E5E2DA"></i><i style="background:#EEE2CF"></i><i style="background:#E8D8C3"></i><i style="background:#DCE6E1"></i></div>
     <div class="envolve">
       <div class="vitrine-grade">
         <div class="vitrine" id="vitrine" aria-hidden="true">
@@ -573,8 +612,12 @@ section{scroll-margin-top:var(--topo)}
           <img src="img/varanda-brises.webp" alt="" width="1152" height="864" loading="lazy" decoding="async">
           <img src="img/praia-caminho.webp" alt="" width="1152" height="864" loading="lazy" decoding="async">
           <span class="rotulo">Imagem ilustrativa</span>
+          <div class="cena"><span id="cena-n">1 de 6</span><i><b id="cena-barra"></b></i></div>
         </div>
         <div class="blocos">
+          <div class="palavra-fundo" aria-hidden="true">
+            <span class="ativa">VARANDA</span><span>SUÍTE</span><span>COZINHA</span><span>BANHO</span><span>FACHADA</span><span>PRAIA</span>
+          </div>
           <article class="bloco ativo" data-vitrine="0">
             <p class="sobre-titulo">Por dentro</p>
             <h3 class="serifa">Varanda gourmet de ponta a ponta.</h3>
@@ -616,7 +659,8 @@ section{scroll-margin-top:var(--topo)}
     </div>
   </section>
 
-  <section class="secao" id="acabamentos" style="padding-top:0">
+  <section class="secao tem-mare" id="acabamentos" style="padding-top:0">
+    <div class="mare mare-acab" data-linhas="8" aria-hidden="true"></div>
     <div class="envolve acab">
       <div class="foto rv-foto"><img src="img/materiais.webp" alt="Amostras dos acabamentos: madeira cumaru, travertino, linho e metais em latão" width="1024" height="1024" loading="lazy" decoding="async"></div>
       <div>
@@ -668,7 +712,8 @@ section{scroll-margin-top:var(--topo)}
     </div>
   </section>
 
-  <section class="secao" id="empreendimentos">
+  <section class="secao tem-mare" id="empreendimentos">
+    <div class="mare mare-topo" data-linhas="8" aria-hidden="true"></div>
     <div class="envolve">
       <div class="cabeca">
         <p class="sobre-titulo">Empreendimentos</p>
@@ -1063,14 +1108,59 @@ var CONFIG = {
   // se a pessoa usar a roda do mouse no meio, a setinha recomeça da posição atual
   window.addEventListener('wheel', function () { if (teclaRodando) posTecla = window.scrollY; }, { passive: true });
 
+  // ===== linhas de maré: curvas de carta náutica, desenhadas uma vez =====
+  (function () {
+    var NSm = 'http://www.w3.org/2000/svg', VW = 3200, VH = 600;
+    function onda(y0, amp, k, fase, k2, amp2) {
+      var d = '';
+      for (var x = 0; x <= VW; x += 16) {
+        var y = y0 + amp * Math.sin(2 * Math.PI * x / (1600 / k) + fase) + amp2 * Math.sin(2 * Math.PI * x / (1600 / k2) + fase * 1.7);
+        d += (x ? 'L' : 'M') + x + ' ' + y.toFixed(1);
+      }
+      return d;
+    }
+    var semente = 7;
+    function rnd() { semente = (semente * 9301 + 49297) % 233280; return semente / 233280; }
+    var obsMare = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        e.target.classList.toggle('ativa', e.isIntersecting);
+        if (e.isIntersecting) e.target.classList.add('visivel');
+      });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.mare').forEach(function (m) {
+      var n = +m.getAttribute('data-linhas');
+      ['a', 'b'].forEach(function (cls, g) {
+        var sv = document.createElementNS(NSm, 'svg');
+        sv.setAttribute('viewBox', '0 0 ' + VW + ' ' + VH); sv.setAttribute('preserveAspectRatio', 'none'); sv.setAttribute('class', cls);
+        var qtd = g ? Math.ceil(n / 2) : n;
+        for (var i = 0; i < qtd; i++) {
+          var p = document.createElementNS(NSm, 'path');
+          var y0 = (i + .5 + g * .5) * VH / qtd;
+          p.setAttribute('d', onda(y0, 10 + rnd() * 16, [2, 3, 4][Math.floor(rnd() * 3)], rnd() * 6.28, 5, 3 + rnd() * 4));
+          p.setAttribute('pathLength', '1'); p.style.setProperty('--i', i + g * 2);
+          sv.appendChild(p);
+        }
+        m.appendChild(sv);
+      });
+      obsMare.observe(m);
+    });
+  })();
+
   // ===== vitrine fixa =====
-  var vitrineImgs = $('vitrine').querySelectorAll('img');
+  var vitrineImgs = $('vitrine').querySelectorAll('img'),
+      palavras = Array.prototype.slice.call(document.querySelectorAll('.palavra-fundo span')), coresEls = Array.prototype.slice.call(document.querySelectorAll('#vitrine-cor i'));
+  // varanda, suíte (amanhecer), cozinha (pedra), banho (travertino), fachada (madeira), praia (verde-mar)
+  var CORES = ['#ECE8E1', '#F0E2D9', '#E5E2DA', '#EEE2CF', '#E8D8C3', '#DCE6E1'];
   var ioBloco = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
       document.querySelectorAll('.bloco').forEach(function (b) { b.classList.toggle('ativo', b === e.target); });
       var n = +e.target.getAttribute('data-vitrine');
       vitrineImgs.forEach(function (im, i) { im.classList.toggle('ativa', i === n); });
+      palavras.forEach(function (w, i) { w.classList.toggle('ativa', i === n); w.classList.toggle('saiu', i < n); });
+      coresEls.forEach(function (c, i) { c.classList.toggle('on', i === n); });
+      $('cena-n').textContent = (n + 1) + ' de 6';
+      $('cena-barra').style.transform = 'scaleX(' + ((n + 1) / 6).toFixed(4) + ')';
     });
   }, { rootMargin: '-45% 0px -45% 0px' });
   document.querySelectorAll('.bloco').forEach(function (b) { ioBloco.observe(b); });
